@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(45deg, #4facfe, #00f2fe, #a800f2), url('/background-1696064_1920.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .login-container {
+            background: linear-gradient(135deg, #e906c0, #4b09d1, #11ace0); /* Colorful gradient for event vibe */
+            padding: 60px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); /* Enhanced shadow for vibrancy */
+            width: 400px;
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+            pointer-events: none;
+        }
+        .login-container h2 {
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            color: #2c3e50; /* Darker color for contrast */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .login-container input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid #fff; /* White border for pop */
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.9);
+            transition: border-color 0.3s;
+        }
+        .login-container input:focus {
+            border-color: #ff6f61; /* Vibrant coral on focus */
+            outline: none;
+        }
+        .login-container .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #eb06c1, #b606dd); /* Colorful button gradient */
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .login-container .login-btn:hover {
+            background: linear-gradient(90deg, #4b033d, #420459); /* Reverse gradient on hover */
+        }
+        .login-container .forgot-password {
+            color: #2c3e50; /* Darker for readability */
+            text-decoration: none;
+            font-size: 1em;
+            margin: 15px 0;
+            display: block;
+            transition: color 0.3s;
+        }
+        .login-container .forgot-password:hover {
+            color: #ff6f61; /* Vibrant hover color */
+        }
+        .login-container .social-btns {
+            margin: 30px 0;
+        }
+        .login-container .social-btns img {
+            width: 50px;
+            height: 50px;
+            margin: 0 15px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s;
+        }
+        .login-container .social-btns img:hover {
+            transform: scale(1.1); /* Slight scale on hover */
+        }
+        .login-container .signup-link {
+            color: #2c3e50; /* Darker for readability */
+            text-decoration: none;
+            font-size: 1em;
+            transition: color 0.3s;
+        }
+        .login-container .signup-link:hover {
+            color: #ff6f61; /* Vibrant hover color */
+        }
+        .login-container p {
+            color: #2c3e50; /* Darker for readability */
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form>
+            <div>
+                <label>Username</label>
+                <input type="text" placeholder="Type your username">
+            </div>
+            <div>
+                <label>Password</label>
+                <input type="password" placeholder="Type your password">
+            </div>
+            <a href="#" class="forgot-password">Forgot password?</a>
+            <button type="button" class="login-btn">LOGIN</button>
+            <p>Or Sign Up Using</p>
+            <div class="social-btns">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Twitter-logo.svg" alt="Twitter">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+            </div>
+            <p>Or <a href="#" class="signup-link">SIGN UP</a></p>
+        </form>
+    </div>
+</body>
+</html>

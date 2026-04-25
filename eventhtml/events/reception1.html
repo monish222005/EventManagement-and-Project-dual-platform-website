@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PROVENTRIX Events - Event Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #e9e7eb, #8b8a88, #6d6c70);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: rgba(0, 0, 0, 0.3);
+      background: linear-gradient(to right, #b831a6, #731c7c, #1f1cc7);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      text-decoration: underline;
+      color: #f47a1f;
+    }
+
+    /* Hero Banner Section */
+    .hero-banner {
+      width: 100%;
+      min-height: 700px;
+      background: url('/photos.jpg/recption1.jpg') no-repeat center center/cover;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4rem 5%;
+      color: white;
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4); /* dark overlay for contrast */
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+    }
+
+    .hero-content h4 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero-content h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      border-bottom: 4px solid #f47a1f;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .hero-content .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background-color: #f47a1f;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .hero-content .btn:hover {
+      background-color: #d45f0a;
+    }
+
+    /* Groundbreaking Section */
+    .groundbreaking-section {
+      width: 100%;
+      margin: 20px auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      color: #ccc;
+      padding: 4rem 5%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      background-color: rgb(44, 136, 167);
+      color: #f9f5f5;
+    }
+
+    .groundbreaking-section h2 {
+      width: 100%;
+      color: #dbd6d6;
+      text-align: center;
+      margin-bottom: 5px;
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+
+    .groundbreaking-section h5 {
+      width: 100%;
+      color: #d3d0d0;
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .groundbreaking-left,
+    .groundbreaking-right {
+      flex: 1 1 450px;
+      min-width: 300px;
+    }
+
+    .groundbreaking-left.multi-image {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .groundbreaking-left.multi-image img {
+      width: calc(50% - 20px);
+      height: 240px;
+      object-fit: cover;
+      border: 20px ridge #222;
+      border-radius: 10px;
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .groundbreaking-left.multi-image img:hover {
+      transform: scale(1.40);
+      z-index: 10;
+    }
+
+    .groundbreaking-right p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #444;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Existing Section Styles */
+    .section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .section.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .section.reverse1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .section .image-container,
+    .section .text-container {
+      flex: 1 1 50%;
+      min-width: 400px;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 500px;
+      display: flex;
+      border: 20px solid #333;
+      border-style: ridge;
+    }
+
+    .text-container {
+      padding: 60px;
+      box-sizing: border-box;
+      height: max-content;
+    }
+
+    .section:nth-child(odd) .text-container {
+      background-color: #f4eee9;
+    }
+
+    .section:nth-child(even) .text-container {
+      background-color: #22372c;
+      color: white;
+    }
+
+    .text-container h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .text-container .price {
+      font-size: 1rem;
+      color: gray;
+      margin-bottom: 1rem;
+    }
+
+    .text-container p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .section:nth-child(even) .btn {
+      background-color: #f4eee9;
+      color: #22372c;
+    }
+
+    /* New Wedding Planning Section */
+    .wedding-planning-section {
+      width: 100%;
+      padding: 5rem 5%;
+      background: linear-gradient(to bottom, #fff7f7, #f7e4e4);
+      color: #333;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wedding-planning-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1519741497674-4113f4c149b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .wedding-planning-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .wedding-planning-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #4a2c2a;
+      margin-bottom: 1rem;
+    }
+
+    .wedding-planning-content h5 {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.3rem;
+      color: #e91e63;
+      margin-bottom: 2rem;
+    }
+
+    .wedding-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .wedding-gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .wedding-gallery img:hover {
+      transform: scale(1.40);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .wedding-planning-content p {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      color: #4a2c2a;
+    }
+
+    .wedding-planning-content .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background-color: #e91e63;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .wedding-planning-content .btn:hover {
+      background-color: #c2185b;
+      transform: translateY(-3px);
+    }
+
+    .wedding-contact-form {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .wedding-contact-form label {
+      display: block;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #4a2c2a;
+      margin-bottom: 0.5rem;
+    }
+
+    .wedding-contact-form input,
+    .wedding-contact-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e91e63;
+      border-radius: 5px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      color: #333;
+      background-color: #fff;
+    }
+
+    .wedding-contact-form input::placeholder,
+    .wedding-contact-form textarea::placeholder {
+      color: #999;
+    }
+
+    .wedding-contact-form button {
+      width: 100%;
+      padding: 1rem;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .wedding-contact-form button:hover {
+      background-color: #c2185b;
+    }
+
+    /* New Section Styles */
+    .container {
+      width: 100%;
+      margin: 20px auto;
+      background: linear-gradient(to right, #2c88a7, #1a4d5e);
+      color: #f9f5f5;
+      padding: 4rem 5%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .container .content {
+      flex: 1 1 450px;
+      min-width: 300px;
+      padding-right: 2rem;
+    }
+
+    .container .content h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #dbd6d6;
+      text-align: center;
+    }
+
+    .container .content .start {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #d3d0d0;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .container .content .description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #444;
+      max-width: 600px;
+      margin: 0 auto 15px;
+    }
+
+    .container .content .icon-text {
+      font-size: 1rem;
+      color: #f9f5f5;
+      text-align: center;
+    }
+
+    .container .image {
+      flex: 1 1 450px;
+      min-width: 300px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container .image img {
+      width: 50%;
+      height: auto;
+      object-fit: cover;
+      border: 10px ridge #222;
+      border-radius: 10px;
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .container .image img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Event Registration Section */
+    .event-registration-section {
+      width: 100%;
+      padding: 5rem 5%;
+      background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+      color: #333;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-registration-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      opacity: 0.05;
+      z-index: 0;
+    }
+
+    .event-registration-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .event-registration-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #4a2c2a;
+      margin-bottom: 1rem;
+    }
+
+    .event-registration-content h5 {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.3rem;
+      color: #e91e63;
+      margin-bottom: 2rem;
+    }
+
+    .event-registration-content p {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      color: #4a2c2a;
+    }
+
+    .event-registration-form {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-registration-form label {
+      display: block;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #4a2c2a;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-registration-form input,
+    .event-registration-form select,
+    .event-registration-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e91e63;
+      border-radius: 5px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      color: #333;
+      background-color: #fff;
+    }
+
+    .event-registration-form input::placeholder,
+    .event-registration-form textarea::placeholder {
+      color: #999;
+    }
+
+    .event-registration-form button {
+      width: 100%;
+      padding: 1rem;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .event-registration-form button:hover {
+      background-color: #c2185b;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .container .content,
+      .container .image {
+        flex: 1 1 100%;
+        min-width: auto;
+        padding-right: 0;
+      }
+
+      .container .image img {
+        width: 80%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content h3 {
+        font-size: 1.2rem;
+      }
+
+      .groundbreaking-section {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .groundbreaking-left,
+      .groundbreaking-right {
+        flex: 1 1 100%;
+        min-width: auto;
+      }
+
+      .groundbreaking-right p {
+        max-width: 100%;
+      }
+
+      .wedding-gallery img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column;
+      }
+      .text-container {
+        padding: 30px;
+      }
+      .section .image-container,
+      .section .text-container {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">EventLogo</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#wedding-planning-section">Wedding Planning</a></li>
+        <li><a href="#event-registration-section">Register</a></li>
+        <li><a href="#">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h4>Make Every Event Unforgettable with</h4>
+      <h1>PROVENTRIX</h1>
+      <h3>The Best Event Organizer in Chennai</h3>
+      <p>
+        From Corporate gatherings to grand celebrations,<br />
+        we bring your vision to life with precision and creativity.
+      </p>
+      <p>Trusted by <strong>100+</strong> Happy Clients</p>
+      <a href="#" class="btn">📞 Free Quote</a>
+    </div>
+  </section>
+
+  <!-- Groundbreaking Section -->
+  <section class="groundbreaking-section" id="register-section">
+    <h2>Images of previous events done by us</h2>
+    <h5>Start Your Journey with Us</h5>
+    <div class="groundbreaking-left multi-image">
+      <img src="/photos.jpg/recp3.jpg" alt="Event 1" />
+      <img src="/photos.jpg/IMG_20240614_112241_045.1.jpg" alt="Event 2" />
+      <img src="/photos.jpg/recp8.jpg" alt="Event 3" />
+      <img src="/photos.jpg/recp9.jpg" alt="Event 4" />
+    </div>
+    <div class="groundbreaking-right">
+      <p>
+        We’re excited to announce the addition of Groundbreaking Ceremony Services to our event management offerings. This exciting new addition allows us to bring your vision to life by creating memorable, impactful ceremonies that celebrate the start of your project. From planning to execution, we ensure your groundbreaking event marks the beginning of something truly remarkable.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 1: Workstation -->
+  <section class="section">
+    <div class="image-container">
+      <img src="/photos.jpg/recp6.jpg" alt="Workstation image">
+    </div>
+    <div class="text-container">
+      <h2>Dinner</h2>
+      <div class="price">from $269</div>
+      <p>From ergonomic chairs to beautiful desks, Branch workstations keep your team working healthy and happy.</p>
+    </div>
+  </section>
+
+  <!-- Section 2: Conference -->
+  <section class="section reverse">
+    <div class="image-container">
+      <img src="/photos.jpg/recp3.jpg" alt="Conference meeting image">
+    </div>
+    <div class="text-container">
+      <h2>Reception Stage</h2>
+      <div class="price">from $795</div>
+      <p>Collaborate in style with Branch conference tables and chairs. Trusted by startups, co-working spaces, and major enterprises.</p>
+    </div>
+  </section>
+
+  <!-- Section 3: Conference (Duplicate) -->
+  <section class="section reverse1">
+    <div class="image-container">
+      <img src="/recp5.jpg" alt="Conference meeting image">
+    </div>
+    <div class="text-container">
+      <h2>Conference</h2>
+      <div class="price">from $795</div>
+      <p>Collaborate in style with Branch conference tables and chairs. Trusted by startups, co-working spaces, and major enterprises.</p>
+    </div>
+  </section>
+
+  <!-- New Section -->
+  <div class="container">
+    <div class="content">
+      <h1>Enlight your reception by collabing with us</h1>
+      <p class="start">Start Your Journey with Us</p>
+      <p class="description">
+        We're excited to announce the addition of Groundbreaking Ceremony Services to our event management offerings. This exciting new addition allows us to bring your vision to life by creating memorable, impactful ceremonies that celebrate the start of your project. From planning to execution, we ensure your groundbreaking event marks the beginning of something truly remarkable.
+      </p>
+      <p class="icon-text">🌱 Golden Shovels in soil</p>
+    </div>
+    <div class="image">
+      <!-- Placeholder for image -->
+      <img src="/photos.jpg/pexels-namakuki-751374.jpg" alt="Golden Shovels in soil">
+    </div>
+  </div>
+
+  <!-- Wedding Planning Section -->
+  <section class="wedding-planning-section" id="wedding-planning-section">
+    <div class="wedding-planning-content">
+      <h2>MEMORY WALL</h2>
+      <h5>Let PROVENTRIX Craft Your Perfect Day</h5>
+      <div class="wedding-gallery">
+        <img src="/photos.jpg/recp7.jpg" alt="Wedding Venue" />
+        <img src="/photos.jpg/recp10.jpg" alt="Wedding Decor" />
+        <img src="/photos.jpg/recp11.jpg" alt="Wedding Ceremony" />
+        <img src="https://images.unsplash.com/photo-1530023367845-3b78b0f695c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Wedding Reception" />
+      </div>
+      <p>
+        At PROVENTRIX Events, we transform your wedding vision into reality with meticulous planning and heartfelt creativity. From selecting the perfect venue to designing stunning decor, coordinating vendors, and ensuring a flawless day, our team is dedicated to making your wedding unforgettable. Let us handle every detail so you can cherish every moment.
+      </p>
+      <a href="#wedding-contact-form" class="btn">Start Planning Now</a>
+      <div class="wedding-contact-form" id="wedding-contact-form">
+        <form>
+          <label for="wedding-name">Your Name</label>
+          <input type="text" id="wedding-name" placeholder="Enter your name" required>
+          <label for="wedding-email">Your Email</label>
+          <input type="email" id="wedding-email" placeholder="Enter your email" required>
+          <label for="wedding-date">Wedding Date (Optional)</label>
+          <input type="date" id="wedding-date">
+          <label for="wedding-message">Tell Us About Your Dream Wedding</label>
+          <textarea id="wedding-message" rows="6" placeholder="Share your vision, preferences, or any specific requirements" required></textarea>
+          <button type="submit">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <br><br>
+
+  <!-- Event Registration Section -->
+  <section class="event-registration-section" id="event-registration-section">
+    <div class="event-registration-content">
+      <h2>Event Registration</h2>
+      <h5>Plan Your Next Event with Us</h5>
+      <p>
+        Ready to bring your event to life? Fill out this form to get started. Our team will review your details and contact you within 24 hours to discuss your vision and customize a package just for you.
+      </p>
+      <div class="event-registration-form">
+        <form id="eventRegForm">
+          <label for="customerName">Full Name *</label>
+          <input type="text" id="customerName" placeholder="Enter your full name" required>
+
+          <label for="customerEmail">Email Address *</label>
+          <input type="email" id="customerEmail" placeholder="Enter your email" required>
+
+          <label for="customerPhone">Phone Number *</label>
+          <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+
+          <label for="eventType">Event Type *</label>
+          <select id="eventType" required>
+            <option value="">Select an event type</option>
+            <option value="wedding">Wedding</option>
+            <option value="corporate">Corporate Event</option>
+            <option value="birthday">Birthday Party</option>
+            <option value="anniversary">Anniversary</option>
+            <option value="groundbreaking">Groundbreaking Ceremony</option>
+            <option value="conference">Conference</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label for="eventDate">Preferred Event Date *</label>
+          <input type="date" id="eventDate" required>
+
+          <label for="eventPlace">Event Location/Place *</label>
+          <input type="text" id="eventPlace" placeholder="Enter the venue or city" required>
+
+          <label for="budget">Estimated Budget (in USD) *</label>
+          <input type="number" id="budget" placeholder="e.g., 5000" min="0" step="0.01" required>
+
+          <label for="numGuests">Expected Number of Guests</label>
+          <input type="number" id="numGuests" placeholder="e.g., 100" min="1">
+
+          <label for="additionalReq">Additional Requirements/Notes</label>
+          <textarea id="additionalReq" rows="5" placeholder="Share any special requests, themes, or details about your event"></textarea>
+
+          <button type="submit">Submit Registration</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 PROVENTRIX Events. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Form submission alert (replace with actual backend integration)
+    document.querySelector('.wedding-contact-form button').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Thank you for your inquiry! Our team will contact you soon to discuss your dream wedding.');
+    });
+
+    // Event Registration Form submission
+    document.getElementById('eventRegForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      alert(`Thank you, ${data.customerName}! We've received your event registration for a ${data.eventType} on ${data.eventDate} at ${data.eventPlace} with a budget of $${data.budget}. Our team will contact you soon via ${data.customerEmail} or ${data.customerPhone}.`);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #3f0071;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Hero Section */
+.event-hero {
+  background: linear-gradient(to bottom right, #7b2ff7, #9f44d3);
+  color: white;
+  padding: 150px 20px;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.register-btn {
+  background-color: white;
+  color: #6a00ff;
+  padding: 0.8rem 1.6rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.register-btn:hover {
+  background-color: #eee;
+}
+
+/* Events Grid */
+.events-grid {
+  background-color: #111;
+  padding: 60px 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 30px;
+}
+
+/* Card Layout - image left, info right */
+.event-card {
+  background-color: #1e1e1e;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  height: 220px; /* Increased height */
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.event-card:hover {
+  transform: scale(1.15); /* Slightly bigger on hover */
+}
+
+.event-card img {
+  height: 100%;
+  width: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+
+}
+.event-card img:hover{
+  transform: scale(1.12);
+}
+
+
+
+.event-info {
+  color: white;
+  flex-grow: 1;
+}
+
+.event-info h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.event-info p {
+  font-size: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+  font-size: 0.9rem;
+  background-color: #e63946;
+}
+
+.btn:hover {
+  background-color: #c9182d;
+}
+
+/* Footer */
+footer {
+  background-color: #1e1e1e;
+  color: #ccc;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+}
+.nav-links li:not(:last-child)::after {
+      content: "";
+      position:relative;
+      right: 0;
+      top: 15%;
+      height: 100%;
+      width: 2.5px;
+      background-color: #fff;
+      opacity: 1;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 5px 5px;
+      display: inline-block;
+    }
+
+    .nav-links li a:hover {
+      transform:scale(1.2);
+    }
+    /* Glow effect only for event cards */
+.event-card {
+  background-color: #1e1e1e;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  height: 220px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.event-card:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 15px 3px rgba(255, 255, 255, 0.25); /* Soft white glow */
+}
